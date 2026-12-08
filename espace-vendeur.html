@@ -298,166 +298,191 @@ footer {
     <p>Espace vendeur – Marketplace</p>
 </header>
 <div class="container">
+<!-- AUTHENTIFICATION -->
 <div id="authSection" class="card">
-<h2>Bienvenue sur Moonlight Digital</h2>
-<div id="message"></div>
+    <h2>Bienvenue sur Moonlight Digital</h2>
+    <div id="message"></div>
 <h3>Créer un compte vendeur</h3>
-<input id="signupName" placeholder="Votre nom complet">
-<input id="signupShop" placeholder="Nom de votre boutique">
-<input id="signupWhatsapp" placeholder="Numéro WhatsApp">
+<label for="signupName">Nom complet</label>
+<input id="signupName" type="text" placeholder="Votre nom complet">
+<label for="signupShop">Nom de votre boutique</label>
+<input id="signupShop" type="text" placeholder="Nom de votre boutique">
+<label for="signupWhatsapp">Numéro WhatsApp</label>
+<input id="signupWhatsapp" type="tel" placeholder="Votre numéro WhatsApp">
+<label for="signupEmail">Adresse email</label>
 <input id="signupEmail" type="email" placeholder="Adresse email">
+<label for="signupPassword">Mot de passe</label>
 <input id="signupPassword" type="password" placeholder="Mot de passe">
 <button onclick="signup()">Créer mon compte</button>
 <hr>
 <h3>Déjà vendeur ? Connectez-vous</h3>
+<label for="loginEmail">Adresse email</label>
 <input id="loginEmail" type="email" placeholder="Adresse email">
+<label for="loginPassword">Mot de passe</label>
 <input id="loginPassword" type="password" placeholder="Mot de passe">
 <button onclick="login()">Se connecter</button>
 </div>
+<!-- TABLEAU DE BORD -->
 <div id="dashboard" class="hidden">
 <div class="card">
-<h2>Bienvenue dans votre boutique ! 🛍️</h2>
-<p id="sellerInfo"></p>
-<button class="logout" onclick="logout()">Déconnexion</button>
+    <h2>Bienvenue dans votre boutique ! 🛍️</h2>
+    <p id="sellerInfo"></p>
+    <button class="logout" onclick="logout()">Déconnexion</button>
 </div>
+<!-- PROFIL VENDEUR -->
 <div id="profileSection" class="card hidden">
-<h2>Complétez votre profil vendeur</h2>
-<p>Ces informations permettront aux clients de vous contacter.</p>
-<input id="profileName" placeholder="Votre nom complet">
-<input id="profileShop" placeholder="Nom de votre boutique">
-<input id="profileWhatsapp" placeholder="Numéro WhatsApp">
-<button onclick="completeProfile()">Enregistrer mon profil</button>
+    <h2>Complétez votre profil vendeur</h2>
+    <p>Ces informations permettront aux clients de vous contacter.</p>
+    <label for="profileName">Votre nom complet</label>
+    <input id="profileName" type="text" placeholder="Votre nom complet">
+    <label for="profileShop">Nom de votre boutique</label>
+    <input id="profileShop" type="text" placeholder="Nom de votre boutique">
+    <label for="profileWhatsapp">Numéro WhatsApp</label>
+    <input id="profileWhatsapp" type="tel" placeholder="Numéro WhatsApp">
+    <button onclick="completeProfile()">Enregistrer mon profil</button>
 </div>
+<!-- PARAMÈTRES BOUTIQUE -->
 <div id="shopSettings" class="card hidden">
-<h2>🏪 Informations de ma boutique</h2>
-<p>Personnalisez votre boutique pour donner confiance aux clients.</p>
-
-Nom de la boutique
-Description de la boutique
-
-<textarea id="shopDescription" placeholder="Présentez votre boutique et vos produits..."></textarea>
-
-Adresse physique (facultatif)
-Numéro WhatsApp
-Logo de la boutique
-<p class="help">Formats JPG, PNG ou WEBP. Maximum 5 MB.</p>
-<hr>
-<h2>🌐 Réseaux sociaux de ma boutique</h2>
-
-Facebook
-Instagram
-TikTok
-YouTube
-Enregistrer les informations de ma boutique
-
+    <h2>🏪 Informations de ma boutique</h2>
+    <p>Personnalisez votre boutique pour donner confiance aux clients.</p>
+    <label for="editShopName">Nom de la boutique</label>
+    <input id="editShopName" type="text" placeholder="Nom de votre boutique">
+    <label for="shopDescription">Description de la boutique</label>
+    <textarea id="shopDescription" placeholder="Présentez votre boutique et vos produits..."></textarea>
+    <label for="physicalAddress">Adresse physique (facultatif)</label>
+    <input id="physicalAddress" type="text" placeholder="Adresse de votre boutique">
+    <label for="shopWhatsapp">Numéro WhatsApp</label>
+    <input id="shopWhatsapp" type="tel" placeholder="Numéro WhatsApp">
+    <label for="shopLogo">Logo de la boutique</label>
+    <input id="shopLogo" type="file" accept="image/jpeg,image/png,image/webp">
+    <img id="logoPreview" class="logo-preview hidden" alt="Logo de la boutique">
+    <p class="help">Formats JPG, PNG ou WEBP. Maximum 5 MB.</p>
+    <hr>
+    <h2>🌐 Réseaux sociaux de ma boutique</h2>
+    <label for="facebookUrl">Facebook</label>
+    <input id="facebookUrl" type="url" placeholder="https://facebook.com/...">
+    <label for="instagramUrl">Instagram</label>
+    <input id="instagramUrl" type="url" placeholder="https://instagram.com/...">
+    <label for="tiktokUrl">TikTok</label>
+    <input id="tiktokUrl" type="url" placeholder="https://tiktok.com/@...">
+    <label for="youtubeUrl">YouTube</label>
+    <input id="youtubeUrl" type="url" placeholder="https://youtube.com/...">
+    <button onclick="saveShopSettings()">Enregistrer les informations de ma boutique</button>
 </div>
+<!-- PUBLICATION PRODUIT -->
 <div id="productSection" class="card hidden">
-<h2>Publier un produit</h2>
-
-Type de produit
-<option value="physical">Produit physique</option>
-<option value="digital">Produit numérique (PDF)</option>
-</select>
-
-Nom du produit
-Description du produit
-
-<textarea id="productDescription" placeholder="Description du produit"></textarea>
-
-Prix en dollars ($)
-Catégorie
-<option value="">Choisir une catégorie</option>
-<option>Vêtements</option>
-<option>Chaussures</option>
-<option>Téléphones et accessoires</option>
-<option>Informatique</option>
-<option>Électronique</option>
-<option>Beauté</option>
-<option>Maison</option>
-<option>Alimentation</option>
-<option>Livres numériques</option>
-<option>Formations</option>
-<option>Documents PDF</option>
-<option>Autres</option>
-</select>
-<div id="physicalFields">
-
-Quantité disponible
-Photo du produit
-<p class="help">Formats JPG, PNG ou WEBP. Maximum 5 MB.</p>
+    <h2>Publier un produit</h2>
+    <label for="productType">Type de produit</label>
+    <select id="productType" onchange="toggleDigitalFields()">
+        <option value="physical">Produit physique</option>
+        <option value="digital">Produit numérique (PDF)</option>
+    </select>
+    <label for="productName">Nom du produit</label>
+    <input id="productName" type="text" placeholder="Nom du produit">
+    <label for="productDescription">Description du produit</label>
+    <textarea id="productDescription" placeholder="Description du produit"></textarea>
+    <label for="productPrice">Prix en dollars ($)</label>
+    <input id="productPrice" type="number" min="0.01" step="0.01" placeholder="Exemple : 5">
+    <label for="productCategory">Catégorie</label>
+    <select id="productCategory">
+        <option value="">Choisir une catégorie</option>
+        <option>Vêtements</option>
+        <option>Chaussures</option>
+        <option>Téléphones et accessoires</option>
+        <option>Informatique</option>
+        <option>Électronique</option>
+        <option>Beauté</option>
+        <option>Maison</option>
+        <option>Alimentation</option>
+        <option>Livres numériques</option>
+        <option>Formations</option>
+        <option>Documents PDF</option>
+        <option>Autres</option>
+    </select>
+    <!-- PRODUIT PHYSIQUE -->
+    <div id="physicalFields">
+        <label for="productStock">Quantité disponible</label>
+        <input id="productStock" type="number" min="1" value="1">
+        <label for="productImage">Photo du produit</label>
+        <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp">
+        <p class="help">Formats JPG, PNG ou WEBP. Maximum 5 MB.</p>
+    </div>
+    <!-- PRODUIT NUMÉRIQUE -->
+    <div id="digitalFields" class="hidden">
+        <hr>
+        <h3>📄 Fichier numérique à vendre</h3>
+        <label for="digitalProductFile">Importer votre fichier PDF</label>
+        <input id="digitalProductFile" type="file" accept=".pdf,application/pdf">
+        <p class="help">PDF uniquement. Taille maximale : 20 MB.</p>
+        <label for="digitalProductImage">Photo de couverture du produit</label>
+        <input id="digitalProductImage" type="file" accept="image/jpeg,image/png,image/webp">
+        <p class="help">Formats JPG, PNG ou WEBP. Maximum 5 MB.</p>
+    </div>
+    <button id="publishProductButton" onclick="publishProduct()">
+        Publier mon produit
+    </button>
 </div>
-<div id="digitalFields" class="hidden">
-
-Fichier PDF à vendre
-<p class="help">
-PDF uniquement. Taille maximale : 20 MB.
-</p>
-
-Photo de couverture du produit
-<p class="help">Formats JPG, PNG ou WEBP. Maximum 5 MB.</p>
-</div>
-<button id="publishProductButton" onclick="publishProduct()">
-Publier mon produit
-</button>
-</div>
+<!-- MODIFICATION PRODUIT -->
 <div id="editProductSection" class="card hidden">
-<h2>✏️ Modifier mon produit</h2>
-<input type="hidden" id="editProductId">
-
-Nom du produit
-Description
-
-<textarea id="editProductDescription" placeholder="Description du produit"></textarea>
-
-Prix en dollars ($)
-Catégorie
-<option value="">Choisir une catégorie</option>
-<option>Vêtements</option>
-<option>Chaussures</option>
-<option>Téléphones et accessoires</option>
-<option>Informatique</option>
-<option>Électronique</option>
-<option>Beauté</option>
-<option>Maison</option>
-<option>Alimentation</option>
-<option>Livres numériques</option>
-<option>Formations</option>
-<option>Documents PDF</option>
-<option>Autres</option>
-</select>
-
-Quantité disponible
-Nouvelle photo (facultatif)
-<p class="help">Laissez la photo vide pour conserver l'ancienne.</p>
-
-Enregistrer les modifications
-
-<button onclick="cancelEditProduct()" style="background:#777;margin-top:10px;color:white;">
-Annuler
-</button>
+    <h2>✏️ Modifier mon produit</h2>
+    <input type="hidden" id="editProductId">
+    <label for="editProductName">Nom du produit</label>
+    <input id="editProductName" type="text">
+    <label for="editProductDescription">Description</label>
+    <textarea id="editProductDescription" placeholder="Description du produit"></textarea>
+    <label for="editProductPrice">Prix en dollars ($)</label>
+    <input id="editProductPrice" type="number" min="0.01" step="0.01">
+    <label for="editProductCategory">Catégorie</label>
+    <select id="editProductCategory">
+        <option value="">Choisir une catégorie</option>
+        <option>Vêtements</option>
+        <option>Chaussures</option>
+        <option>Téléphones et accessoires</option>
+        <option>Informatique</option>
+        <option>Électronique</option>
+        <option>Beauté</option>
+        <option>Maison</option>
+        <option>Alimentation</option>
+        <option>Livres numériques</option>
+        <option>Formations</option>
+        <option>Documents PDF</option>
+        <option>Autres</option>
+    </select>
+    <label for="editProductStock">Quantité disponible</label>
+    <input id="editProductStock" type="number" min="0">
+    <label for="editProductImage">Nouvelle photo (facultatif)</label>
+    <input id="editProductImage" type="file" accept="image/jpeg,image/png,image/webp">
+    <p class="help">Laissez la photo vide pour conserver l'ancienne.</p>
+    <button id="updateProductButton" onclick="updateProduct()">Enregistrer les modifications</button>
+    <button onclick="cancelEditProduct()" style="background:#777;margin-top:10px;color:white;">
+        Annuler
+    </button>
 </div>
+<!-- MES PRODUITS -->
 <div id="myProductsSection" class="card hidden">
-<h2>Mes produits publiés</h2>
-<div id="myProducts"></div>
+    <h2>Mes produits publiés</h2>
+    <div id="myProducts"></div>
 </div>
+<!-- VENTES -->
 <div id="salesSection" class="card hidden">
-<h2>💰 Mes ventes et commissions</h2>
-<p>Déclarez ici les ventes réalisées grâce à Moonlight Digital.</p>
-<div class="stats">
-<p>Total de mes ventes : <strong id="totalSales">0 $</strong></p>
-<p>Commissions à payer : <strong id="totalCommission" class="commission">0 $</strong></p>
-<p>Commissions déjà payées : <strong id="paidCommission">0 $</strong></p>
-</div>
-<h3>Déclarer une vente</h3>
-
-Nom du produit vendu
-Quantité vendue
-Montant total encaissé ($)
-Déclarer ma vente
-
-<hr>
-<h3>Historique de mes ventes</h3>
-<div id="salesHistory">Chargement...</div>
+    <h2>💰 Mes ventes et commissions</h2>
+    <p>Déclarez ici les ventes réalisées grâce à Moonlight Digital.</p>
+    <div class="stats">
+        <p>Total de mes ventes : <strong id="totalSales">0 $</strong></p>
+        <p>Commissions à payer : <strong id="totalCommission" class="commission">0 $</strong></p>
+        <p>Commissions déjà payées : <strong id="paidCommission">0 $</strong></p>
+    </div>
+    <h3>Déclarer une vente</h3>
+    <label for="saleProductName">Nom du produit vendu</label>
+    <input id="saleProductName" type="text" placeholder="Nom du produit">
+    <label for="saleQuantity">Quantité vendue</label>
+    <input id="saleQuantity" type="number" min="1" value="1">
+    <label for="saleAmount">Montant total encaissé ($)</label>
+    <input id="saleAmount" type="number" min="0.01" step="0.01" placeholder="Montant total">
+    <button id="reportSaleButton" onclick="reportSale()">Déclarer ma vente</button>
+    <hr>
+    <h3>Historique de mes ventes</h3>
+    <div id="salesHistory">Chargement...</div>
 </div>
 </div>
 </div>
@@ -524,6 +549,7 @@ async function signup() {
         showMessage("Compte créé ! Vérifiez votre email, puis connectez-vous pour terminer votre inscription.");
     }
 }
+// ENREGISTRER LE PROFIL
 async function saveProfile(name, shop, whatsapp) {
     if (!currentUser || !currentUser.email) {
         showMessage("Veuillez vous connecter pour enregistrer votre profil.");
@@ -623,10 +649,12 @@ async function openDashboard() {
     } else {
         preview.classList.add("hidden");
     }
+    toggleDigitalFields();
     observeMotionElements(document.getElementById("dashboard"));
     await loadProducts();
     await loadSales();
 }
+// COMPLÉTER LE PROFIL
 async function completeProfile() {
     const name = document.getElementById("profileName").value.trim();
     const shop = document.getElementById("profileShop").value.trim();
@@ -840,6 +868,7 @@ function cancelEditProduct() {
     document.getElementById("editProductId").value = "";
     document.getElementById("editProductImage").value = "";
 }
+// ENREGISTRER MODIFICATIONS
 async function updateProduct() {
     if (!currentUser) return;
     const button = document.getElementById("updateProductButton");
@@ -993,6 +1022,7 @@ async function reportSale() {
         button.textContent = "Déclarer ma vente";
     }
 }
+// HISTORIQUE DES VENTES
 async function loadSales() {
     if (!currentUser) return;
     const history = document.getElementById("salesHistory");
